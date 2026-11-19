@@ -267,6 +267,30 @@
         "site": "https://axiommath.ai/research/faltings-theorem-formalized/",
         "github": "https://github.com/AxiomMath/Mordell"
       }
+    },
+    {
+      "id": "mmp",
+      "title": "The Minimal Model Program, Formalized in Lean",
+      "shortTitle": "Minimal model program",
+      "role": "Project lead; mathematical and engineering contributor",
+      "affiliation": "Axiom Math",
+      "affiliationUrl": "https://axiommath.ai/",
+      "year": 2026,
+      "featured": false,
+      "ai": {
+        "label": "AI-assisted",
+        "note": "The Lean proofs were produced by AxiomProver agents, and Lean's kernel checks every one of them."
+      },
+      "tagline": "The minimal model program for log canonical pairs in dimension at most four, proved in Lean.",
+      "summary": "Run a program from a projective log canonical fourfold $(X, B)$ with rational boundary over an algebraically closed field of characteristic zero: at each stage it contracts a $(K+B)$-negative extremal ray and continues with the flip or divisorial contraction. The theorem is that a maximal program takes only finitely many birational steps and ends either on a model where $K+B$ is nef or at a Mori fibre space, with neither $\\mathbb{Q}$-factoriality nor pseudo-effectivity of $K+B$ assumed. The fourfold case follows OpenAI's termination theorem for projective log canonical fourfolds with rational boundary; the classical background follows Kollár and Mori, and <em>Flips and Abundance for Algebraic Threefolds</em>. It runs to 2.1 million lines of Lean.",
+      "description": [
+        "This is the largest thing built on the Stacks library so far. It imports 1,536 of its modules against 557 of Mathlib, and 768 of its 2,269 files depend on Stacks directly; the schemes, sheaf cohomology, Chow groups and divisors all come from there. What is new is the birational geometry &mdash; the cone and contraction theorems, Kawamata&ndash;Viehweg vanishing and the basepoint-free theorem, resolution of singularities in characteristic zero, the singularities of pairs, the construction of flips, and termination.",
+        "The fourfold theorem runs through a result of independent interest, proved here as well: the relative minimal model program for projective $\\mathbb{Q}$-factorial dlt pairs of dimension at most three over $\\mathbb{C}$, giving contractions and flips for $(K+B)$-negative extremal rays over the base, termination of every dlt program, and a program ending with $K+B$ nef over the base or at a Mori fibre space."
+      ],
+      "links": {
+        "site": "https://axiommath.ai/research/the-minimal-model-program-formalized/",
+        "github": "https://github.com/AxiomMath/MMP"
+      }
     }
   ]
 }

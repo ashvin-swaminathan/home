@@ -28,6 +28,12 @@
   },
   "highlights": [
     {
+      "date": "2026-11-17",
+      "text": "Axiom's Lean formalization of the minimal model program in dimension at most four is public.",
+      "detail": "Project lead; mathematical and engineering contributor",
+      "link": "https://axiommath.ai/research/the-minimal-model-program-formalized/"
+    },
+    {
       "date": "2026-11-12",
       "text": "Axiom's Lean formalization of the Mordell conjecture is public.",
       "detail": "Project lead; mathematical and engineering contributor",
