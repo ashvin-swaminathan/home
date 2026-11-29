@@ -30,6 +30,7 @@
                 <% if (paper.links && Object.keys(paper.links).length > 0) { %>
                     <div class="paper-links">
                         <% if (paper.links.arxiv) { %><a href="<%= paper.links.arxiv %>" class="resource-tag" target="_blank" rel="noopener">arXiv</a><% } %>
+                        <% if (paper.links.hexagon) { %><a href="<%= paper.links.hexagon %>" class="resource-tag" target="_blank" rel="noopener">hexagon</a><% } %>
                         <% if (paper.links.journal) { %><a href="<%= paper.links.journal %>" class="resource-tag" target="_blank" rel="noopener">journal</a><% } %>
                         <% if (paper.links.pdf) { %><a href="<%= paper.links.pdf %>" class="resource-tag" target="_blank" rel="noopener">pdf</a><% } %>
                         <% if (paper.links.github) { %><a href="<%= paper.links.github %>" class="resource-tag" target="_blank" rel="noopener">github</a><% } %>

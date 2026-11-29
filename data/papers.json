@@ -425,19 +425,21 @@
       "papers": [
         {
           "id": "ant-5",
-          "title": "The extended Riemann hypothesis for Dedekind zeta functions of totally real fields",
+          "title": "The Extended Riemann Hypothesis for Dedekind zeta functions of totally real fields",
           "authors": [],
           "year": 2026,
           "status": "preprint",
-          "venue": "Preliminary draft, November 2026.",
+          "venue": "Hexagon 2611.01389 (2026).",
           "pages": null,
           "notes": null,
-          "abstract": "For every totally real number field $k$, the Dedekind zeta function $\\zeta_k$ has no zeros with $\\mathrm{Re}(s) > 1/2$, and neither does the $L$-function of $\\chi \\circ N_{k/\\mathbb{Q}}$ for any Dirichlet character $\\chi$, nor that of any finite-order Hecke character of $k$ of uniform sign at infinity. The same holds for norm characters and for the zeta function of any CM field. The proofs are complete relative to three results from the literature, which enter as explicit hypotheses: the averaged Colmez formula of Yuan and Zhang, the strong Brumer&ndash;Stark conjecture away from $2$ of Dasgupta and Kakde, and the Brumer&ndash;Stark conjecture over $\\mathbb{Z}$ of Dasgupta, Kakde, Silliman and Wang. The deduction of the main theorems from these three inputs is formalized in Lean.",
+          "abstract": "Let $k$ be a totally real number field. We prove that the Dedekind zeta function $\\zeta_k(s)$ has no zeros in the half-plane $\\mathrm{Re}\\,s>1/2$, so that all of its zeros in the critical strip lie on the line $\\mathrm{Re}\\,s=1/2$. The same holds for the $L$-function of $\\chi\\circ N_{k/\\mathbb{Q}}$ for every Dirichlet character $\\chi$, for every finite-order Hecke character of $k$ with the same sign at all real places, and for the Dedekind zeta function of every CM field. The proof extends the method of Alpöge and Claude for Dirichlet $L$-functions. One determinant of iterated unitary theta lifts is bounded from above and from below; the main terms agree, and what remains is a one-sided estimate for a sum over primes, to which a theorem of Landau applies. Over $k$ the comparison takes place on abelian varieties with complex multiplication by a quadratic extension of $k$ chosen for the purpose. Three results from the literature are used and not reproved: the averaged Colmez formula of Yuan&ndash;Zhang and Andreatta&ndash;Goren&ndash;Howard&ndash;Madapusi Pera, which evaluates the period governing the main term, and the Brumer&ndash;Stark theorems of Dasgupta&ndash;Kakde and Dasgupta&ndash;Kakde&ndash;Silliman&ndash;Wang, which bound the Selmer groups in the error term. The zero-free half-plane $\\mathrm{Re}\\,s>31/32$ of Cureton and Thorner replaces the classical zero-free region throughout. The deduction of the main theorems from the three cited results has been formalized in Lean 4.",
           "ai": {
             "label": "AI-assisted",
             "note": "AxiomProver generated the Lean proof deducing the main theorems from the three cited results, building on Lean's proof of the generalized Riemann hypothesis for Dirichlet $L$-functions; Lean's kernel checks it."
           },
           "links": {
+            "hexagon": "https://hexagonmath.org/2611.01389v1",
+            "pdf": "https://hexagonmath.org/pdf/2611.01389v1",
             "github": "https://github.com/AxiomMath/erh-totally-real"
           }
         },

@@ -29,9 +29,9 @@
   "highlights": [
     {
       "date": "2026-11-29",
-      "text": "New preprint: “The extended Riemann hypothesis for Dedekind zeta functions of totally real fields”.",
-      "detail": "With a Lean proof conditional on three published theorems",
-      "link": "https://github.com/AxiomMath/erh-totally-real"
+      "text": "New preprint: “The Extended Riemann Hypothesis for Dedekind zeta functions of totally real fields”.",
+      "detail": "With a Lean proof, conditional on three published theorems",
+      "link": "https://hexagonmath.org/2611.01389v1"
     },
     {
       "date": "2026-11-17",
