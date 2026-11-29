@@ -28,6 +28,12 @@
   },
   "highlights": [
     {
+      "date": "2026-11-29",
+      "text": "New preprint: “The extended Riemann hypothesis for Dedekind zeta functions of totally real fields”.",
+      "detail": "With a Lean proof conditional on three published theorems",
+      "link": "https://github.com/AxiomMath/erh-totally-real"
+    },
+    {
       "date": "2026-11-17",
       "text": "Axiom's Lean formalization of the minimal model program in dimension at most four is public.",
       "detail": "Project lead; mathematical and engineering contributor",
