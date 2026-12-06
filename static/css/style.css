@@ -235,6 +235,31 @@ p + p { margin-top: 0.8em; }
 
 .hero-section p + p { margin-top: 0.4em; }
 
+.research-points {
+  list-style: none;
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.research-points li {
+  position: relative;
+  padding-left: 0.85rem;
+  margin-bottom: 0.3rem;
+}
+
+.research-points li::before {
+  content: "\2014";
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+}
+
+.research-points strong {
+  font-weight: 500;
+  color: #333;
+}
+
 .hero-section em {
   font-style: normal;
   color: #333;

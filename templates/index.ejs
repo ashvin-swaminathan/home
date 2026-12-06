@@ -26,8 +26,11 @@
             <div class="hero-sections">
                 <div class="hero-section">
                     <h3>Research</h3>
-                    <p><%- profile.researchBlurb %></p>
-                    <p><%- profile.aiBlurb %></p>
+                    <ul class="research-points">
+                        <% (profile.researchPoints || []).forEach(function(pt) { %>
+                            <li><%- pt %></li>
+                        <% }); %>
+                    </ul>
                 </div>
 
                 <div class="hero-section">

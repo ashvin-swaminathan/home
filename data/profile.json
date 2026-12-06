@@ -16,8 +16,6 @@
   "email": "ashvins@alumni.princeton.edu",
   "photo": "img/photoNormal.jpg",
   "cv": "files/cv.pdf",
-  "researchBlurb": "I work on <em>formal&nbsp;methods</em> and on <em>AI systems for mathematics</em>: directing swarms of proving agents at large formalization targets in <em>Lean</em>, and designing the harnesses they run in &mdash; how a theorem is cut into work an agent can take on, what context and tools it is handed, what has to hold before its output lands, and how hundreds of agents share one library without undoing each other. I led Axiom's formalizations of the <a href=\"projects.html#stacks\">Stacks Project</a>, <a href=\"projects.html#mmp\">the minimal model program</a> and <a href=\"projects.html#mordell\">Faltings' theorem</a>; the rest are on the <a href=\"projects.html\">projects</a> page.",
-  "aiBlurb": "The mathematics is <em>number&nbsp;theory</em> and <em>algebraic&nbsp;geometry</em> &mdash; <em>arithmetic&nbsp;statistics</em>, <em>invariant&nbsp;theory</em>, the <em>Cohen-Lenstra&nbsp;heuristics</em>, <em>rational&nbsp;points on&nbsp;varieties</em> and <em>Diophantine&nbsp;equations</em>. The two sides meet more and more: a library that is complete enough becomes somewhere to do research rather than only to record it, and several of my recent <a href=\"research.html\">papers</a> were sharpened, generalized or finished this way.",
   "education": "I received my AB in mathematics from <a href=\"https://college.harvard.edu/\">Harvard College</a>, with a senior thesis supervised by <a href=\"https://www.math.harvard.edu/people/harris-joe/\">Joe Harris</a> and <a href=\"https://sites.google.com/view/anand-patel/home\">Anand Patel</a>, as well as an AM in Physics. I completed my MA and PhD at <a href=\"https://www.math.princeton.edu/\">Princeton</a> under <a href=\"https://www.math.princeton.edu/people/manjul-bhargava\">Manjul Bhargava</a>.",
   "currentActivity": "Before joining Axiom I was an NSF Postdoctoral Fellow and Benjamin Peirce Fellow at <a href=\"https://www.math.harvard.edu/\">Harvard</a>, mentored by <a href=\"https://people.math.harvard.edu/~mmwood/\">Melanie Matchett Wood</a>, and in Fall 2025 I was a visiting researcher in the special semester on arithmetic statistics at the <a href=\"https://lmsi.org/\">Lodha Mathematical Sciences Institute</a> in Mumbai, India.",
   "personal": "Outside of mathematics, I love animals and volunteer at <a href=\"https://www.brokentailrescue.org/\">Broken Tail Animal Rescue</a>. If you are interested in adopting an animal, please check out their website!",
@@ -161,5 +159,12 @@
     "Rational points on varieties",
     "Diophantine equations",
     "Enumerative geometry"
+  ],
+  "researchPoints": [
+    "<strong>Formal methods.</strong> Large-scale formalization in Lean. Led Axiom's <a href=\"projects.html#stacks\">Stacks Project</a>, <a href=\"projects.html#mmp\">minimal model program</a>, <a href=\"projects.html#mordell\">Faltings' theorem</a> and <a href=\"projects.html#prime-gaps\">bounded gaps</a>.",
+    "<strong>Agent research.</strong> Swarms of proving agents on a single multi-million-line Lean library.",
+    "<strong>Harness design.</strong> Task decomposition, agent context and tooling, verification gates, orchestration at scale.",
+    "<strong>Mathematical research with AI.</strong> Theorems sharpened, generalized and finished with agents &mdash; see <a href=\"research.html\">papers</a>.",
+    "<strong>Number theory and algebraic geometry.</strong> Arithmetic statistics, invariant theory, Cohen-Lenstra, rational points, Diophantine equations."
   ]
 }
