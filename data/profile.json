@@ -161,11 +161,11 @@
     "Enumerative geometry"
   ],
   "researchPoints": [
-    "<strong>Formal methods.</strong> Large-scale formalization in Lean. Led Axiom's <a href=\"projects.html#stacks\">Stacks Project</a>, <a href=\"projects.html#mmp\">minimal model program</a>, <a href=\"projects.html#mordell\">Faltings' theorem</a> and <a href=\"projects.html#prime-gaps\">bounded gaps</a>.",
-    "<strong>Agent research.</strong> Swarms of proving agents on a single multi-million-line library.",
-    "<strong>Harness design.</strong> Task decomposition, agent context and tooling, verification gates, orchestration at scale.",
-    "<strong>Mathematical research with AI.</strong> Theorems sharpened, generalized and finished with agents."
+    "Formalization of large mathematical libraries in Lean",
+    "Orchestration and evaluation of proof-search agents",
+    "Harness design: context construction, tool interfaces, verification gates",
+    "AI-assisted theorem proving"
   ],
-  "researchIntro": "I work where formal verification meets AI: proving agents, the systems that run them, and the mathematics they produce.",
-  "researchOutro": "The mathematics itself is <em>number&nbsp;theory</em> and <em>algebraic&nbsp;geometry</em> &mdash; arithmetic statistics, invariant theory, the Cohen-Lenstra heuristics, rational points on varieties and Diophantine equations. A library complete enough to build on turns out to be somewhere to do research, and several recent <a href=\"research.html\">papers</a> came out that way."
+  "researchIntro": "At Axiom Math I work on formalizing mathematics in Lean at scale, and on the AI systems that do it. See <a href=\"projects.html\">projects</a>.",
+  "researchOutro": "My mathematical research lies in <em>number&nbsp;theory</em> and <em>algebraic&nbsp;geometry</em>, with a focus on <em>arithmetic&nbsp;statistics</em>, <em>invariant&nbsp;theory</em>, the <em>Cohen-Lenstra&nbsp;heuristics</em>, <em>rational&nbsp;points on&nbsp;varieties</em>, <em>Diophantine&nbsp;equations</em>, and <em>enumerative&nbsp;geometry</em>."
 }
