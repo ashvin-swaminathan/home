@@ -26,11 +26,13 @@
             <div class="hero-sections">
                 <div class="hero-section">
                     <h3>Research</h3>
+                    <% if (profile.researchIntro) { %><p><%- profile.researchIntro %></p><% } %>
                     <ul class="research-points">
                         <% (profile.researchPoints || []).forEach(function(pt) { %>
                             <li><%- pt %></li>
                         <% }); %>
                     </ul>
+                    <% if (profile.researchOutro) { %><p><%- profile.researchOutro %></p><% } %>
                 </div>
 
                 <div class="hero-section">
@@ -53,11 +55,12 @@
 </section>
 
 <% if (news && news.length > 0) { %>
-<section class="news">
+<% var newsPerPage = 8; var newsPages = Math.ceil(news.length / newsPerPage); %>
+<section class="news" data-per-page="<%= newsPerPage %>">
     <h2>News</h2>
     <ol class="news-list">
-        <% news.forEach(function(item) { %>
-            <li class="news-item">
+        <% news.forEach(function(item, i) { %>
+            <li class="news-item" data-page="<%= Math.floor(i / newsPerPage) + 1 %>">
                 <div class="news-date"><time datetime="<%= item.date %>"><%= item.dateLabel %></time></div>
                 <div class="news-body">
                     <% if (item.link) { %>
@@ -70,5 +73,12 @@
             </li>
         <% }); %>
     </ol>
+    <% if (newsPages > 1) { %>
+        <nav class="news-nav" aria-label="News pages" hidden>
+            <button type="button" class="news-prev" disabled>&larr;&nbsp;Newer</button>
+            <span class="news-pageinfo">1 / <%= newsPages %></span>
+            <button type="button" class="news-next">Older&nbsp;&rarr;</button>
+        </nav>
+    <% } %>
 </section>
 <% } %>
