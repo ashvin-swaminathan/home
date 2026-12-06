@@ -146,6 +146,33 @@
       "date": "2026",
       "text": "New preprint: “The average number of $3$-torsion elements in class groups of quadratic orders”.",
       "detail": "With Eliot Hodges. Available on request"
+    },
+    {
+      "date": "2026-12-01",
+      "text": "Talk: “Sharpening, generalizing, and completing your theorems with AI”.",
+      "detail": "VaNTAGe seminar",
+      "link": "https://math.mit.edu/~drew/vantage/SwaminathanSlides.pdf"
+    },
+    {
+      "date": "2026-11-09",
+      "text": "Talk: “Higher composition laws from Gauss to formalized Dedekind bases”.",
+      "detail": "Elements of Mathematical Formalization and Auto-Formalization with Lean, Fields Institute",
+      "link": "files/toronto-higher-composition-laws-2026.pdf"
+    },
+    {
+      "date": "2026-04",
+      "text": "Talk: “Positive proportions of elliptic curves with small $2$-Selmer rank”.",
+      "detail": "Number Theory Seminar, Boston University"
+    },
+    {
+      "date": "2026-03",
+      "text": "Talk: “Positive proportions of elliptic curves with small $2$-Selmer rank”.",
+      "detail": "Workshop on Arithmetic Statistics, Centre de Recherches Mathématiques, Université de Montréal"
+    },
+    {
+      "date": "2026-02",
+      "text": "Talk: “Second moments for $2$-Selmer structures on elliptic curves, and applications”.",
+      "detail": "Number Theory Seminar, Harvard University"
     }
   ],
   "researchInterests": [
@@ -166,6 +193,6 @@
     "Harness design: context construction, tool interfaces, verification gates",
     "AI-assisted theorem proving"
   ],
-  "researchIntro": "At Axiom Math I work on formalizing mathematics in Lean at scale, and on the AI systems that do it. See <a href=\"projects.html\">projects</a>.",
+  "researchIntro": "I work on building agents and designing harnesses for efficient and scalable formalization of mathematics in Lean. See <a href=\"projects.html\">projects</a>.",
   "researchOutro": "My mathematical research lies in <em>number&nbsp;theory</em> and <em>algebraic&nbsp;geometry</em>, with a focus on <em>arithmetic&nbsp;statistics</em>, <em>invariant&nbsp;theory</em>, the <em>Cohen-Lenstra&nbsp;heuristics</em>, <em>rational&nbsp;points on&nbsp;varieties</em>, <em>Diophantine&nbsp;equations</em>, and <em>enumerative&nbsp;geometry</em>."
 }
