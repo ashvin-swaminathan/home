@@ -1,6 +1,32 @@
 {
   "invited": [
     {
+      "id": "inv-36",
+      "title": "Sharpening, generalizing, and completing your theorems with AI",
+      "venue": "VaNTAGe Seminar",
+      "venueUrl": "https://sites.google.com/view/vantageseminar",
+      "institutionName": "VaNTAGe Seminar",
+      "event": null,
+      "date": "2026-12",
+      "year": 2026,
+      "links": {
+        "slides": "https://math.mit.edu/~drew/vantage/SwaminathanSlides.pdf"
+      }
+    },
+    {
+      "id": "inv-37",
+      "title": "Higher composition laws from Gauss to formalized Dedekind bases",
+      "venue": "University of Toronto",
+      "venueUrl": "https://www.math.toronto.edu/",
+      "institutionName": "University of Toronto",
+      "event": null,
+      "date": "2026-11",
+      "year": 2026,
+      "links": {
+        "slides": "files/toronto-higher-composition-laws-2026.pdf"
+      }
+    },
+    {
       "id": "inv-1",
       "title": "Positive proportions of elliptic curves with small $2$-Selmer rank",
       "venue": "Number Theory Seminar, Boston University",
