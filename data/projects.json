@@ -190,7 +190,7 @@
         "label": "AI-assisted",
         "note": "The Lean proofs were produced by AxiomProver agents, and Lean's kernel checks every one of them."
       },
-      "tagline": "The Weil conjectures proved in Lean on top of the Stacks Project formalization, at a seventieth of its size.",
+      "tagline": "The Weil conjectures proved in Lean on top of the Stacks Project formalization.",
       "summary": "Deligne's theorem is about as deep as algebraic geometry gets, and the étale cohomology it runs on is exactly what the Stacks Project in Lean supplies. All four conjectures &mdash; rationality, the functional equation, the Riemann hypothesis and the Betti-number statement &mdash; are proved in 213,000 lines of new Lean, following Freitag and Kiehl.",
       "description": [
         "The point is reuse. The library imports 730 modules of the Stacks formalization against 557 of Mathlib, more than half its files depend on Stacks directly, and it cites 283 Stacks tags; Deligne's theorem itself falls out of the Stacks weight bound at Tag 03VH rather than being proved again.",
