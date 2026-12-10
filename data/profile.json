@@ -26,6 +26,12 @@
   },
   "highlights": [
     {
+      "date": "2026-12-09",
+      "text": "Interview with Justin Stevens about the Extended Riemann Hypothesis result.",
+      "detail": "Video on the Number Theory Guy channel",
+      "link": "https://www.youtube.com/watch?v=kdH23H8Uhsg"
+    },
+    {
       "date": "2026-11-29",
       "text": "New preprint: “The Extended Riemann Hypothesis for Dedekind zeta functions of totally real fields”.",
       "detail": "With a Lean proof, conditional on three published theorems",
