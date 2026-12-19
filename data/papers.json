@@ -77,6 +77,27 @@
       "title": "Arithmetic Statistics and Invariant Theory",
       "papers": [
         {
+          "id": "as-nonmonogenic",
+          "title": "Nonmonogenic number fields arising from binary forms",
+          "authors": [
+            "Ashvin Swaminathan"
+          ],
+          "year": 2026,
+          "status": "preprint",
+          "venue": "Hexagon 2612.03999 (2026). 39 pages.",
+          "pages": null,
+          "abstract": "We prove that, for every $n\\ge3$, a positive lower proportion of integral binary $n$-ic forms, ordered by height, define maximal orders that are not monogenic although their index forms represent the same sign, $1$ or $-1$, over $\\mathbb{R}$ and over $\\mathbb{Z}_p$ for every prime $p$; in particular, these orders have no local obstruction to monogenicity. As a consequence, there are $\\gg_n X^{1/2+1/(n-1)}$ isomorphism classes of such fields of degree $n$ with Galois group $S_n$ and absolute discriminant less than $X$, and for even $n\\ge4$ these fields may be required to have infinite $2$-class field towers. The proof is the product of a human&ndash;AI collaboration with AxiomProver, an internal harness for mathematical research and discovery under development by Axiom Math.",
+          "links": {
+            "hexagon": "https://hexagonmath.org/2612.03999v1",
+            "pdf": "https://hexagonmath.org/pdf/2612.03999v1"
+          },
+          "notes": null,
+          "ai": {
+            "label": "AI-assisted",
+            "note": "Developed through a human&ndash;AI collaboration with AxiomProver, Axiom Math's internal harness for mathematical research and discovery."
+          }
+        },
+        {
           "id": "as-bsd",
           "title": "Local factors in the BSD conjecture: a unified statistical view",
           "authors": [
