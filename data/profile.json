@@ -26,6 +26,12 @@
   },
   "highlights": [
     {
+      "date": "2026-12-19",
+      "text": "New preprint: “On the average size of the $6$-Selmer group of elliptic curves over number fields”.",
+      "detail": "The average is $12$ over every number field",
+      "link": "https://hexagonmath.org/2612.03981v1"
+    },
+    {
       "date": "2026-12-18",
       "text": "New preprint: “Nonmonogenic number fields arising from binary forms”.",
       "detail": "A positive proportion of binary $n$-ic forms give nonmonogenic maximal orders with no local obstruction",

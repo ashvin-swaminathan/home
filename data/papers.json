@@ -77,6 +77,27 @@
       "title": "Arithmetic Statistics and Invariant Theory",
       "papers": [
         {
+          "id": "as-6selmer",
+          "title": "On the average size of the $6$-Selmer group of elliptic curves over number fields",
+          "authors": [
+            "Ashvin Swaminathan"
+          ],
+          "year": 2026,
+          "status": "preprint",
+          "venue": "Hexagon 2612.03981 (2026). 213 pages.",
+          "pages": null,
+          "abstract": "Let $K$ be a number field. We prove that, when elliptic curves over $K$ are ordered by the height of their short Weierstrass equations, the average size of the $6$-Selmer group is $12$. For $K=\\mathbb{Q}$ this result was obtained independently of, and by a different method from, a recent preprint of Bhargava. The proof is the product of a human&ndash;AI collaboration with AxiomProver, an internal harness for mathematical research and discovery under development by Axiom Math.",
+          "links": {
+            "hexagon": "https://hexagonmath.org/2612.03981v1",
+            "pdf": "https://hexagonmath.org/pdf/2612.03981v1"
+          },
+          "notes": null,
+          "ai": {
+            "label": "AI-assisted",
+            "note": "Developed through a human&ndash;AI collaboration with AxiomProver, Axiom Math's internal harness for mathematical research and discovery."
+          }
+        },
+        {
           "id": "as-nonmonogenic",
           "title": "Nonmonogenic number fields arising from binary forms",
           "authors": [
