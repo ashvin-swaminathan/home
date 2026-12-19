@@ -5,25 +5,67 @@
 (function () {
   'use strict';
 
+  // ── Research regions ──────────────────────────────────────────────
+  // Panes animate from grid-template-rows 0fr to 1fr, so there is no height
+  // to measure here: the CSS eases over the real content height on its own.
+  function setRegion(region, open) {
+    var btn = region.querySelector('.region-toggle');
+    region.classList.toggle('open', open);
+    if (btn) btn.setAttribute('aria-expanded', String(open));
+    var link = document.querySelector('.rail a[data-jump="' + region.id + '"]');
+    if (link) link.classList.toggle('is-open', open);
+  }
+
+  function initRegions() {
+    var regions = [].slice.call(document.querySelectorAll('.region'));
+    if (!regions.length) return;
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.region-toggle');
+      if (!btn) return;
+      var region = btn.closest('.region');
+      setRegion(region, !region.classList.contains('open'));
+    });
+
+    document.querySelectorAll('.rail a[data-jump]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var region = document.getElementById(a.getAttribute('data-jump'));
+        if (!region) return;
+        if (!region.classList.contains('open')) setRegion(region, true);
+        region.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', '#' + region.id);
+      });
+    });
+
+    var all = document.getElementById('expand-all');
+    if (all) {
+      all.addEventListener('click', function () {
+        var opening = regions.some(function (r) { return !r.classList.contains('open'); });
+        regions.forEach(function (r) { setRegion(r, opening); });
+        all.textContent = opening ? 'Collapse all' : 'Expand all';
+      });
+    }
+
+    // A deep link to a paper opens the region holding it.
+    if (location.hash) {
+      var target = null;
+      try { target = document.querySelector(location.hash); } catch (err) { /* not a selector */ }
+      var region = target && target.closest('.region');
+      if (region) setRegion(region, true);
+    }
+  }
+
   // ── Abstract dropdowns ────────────────────────────────────────────
   function initAbstracts() {
     document.addEventListener('click', function (e) {
-      var btn = e.target.closest('.abstract-toggle');
+      var btn = e.target.closest('.abs-toggle');
       if (!btn) return;
-      var targetId = btn.getAttribute('data-target');
-      var content = document.getElementById(targetId);
+      var content = document.getElementById(btn.getAttribute('data-target'));
       if (!content) return;
-
-      var isOpen = btn.classList.contains('open');
-      btn.classList.toggle('open');
-      content.classList.toggle('open');
+      var isOpen = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', String(!isOpen));
-
-      if (isOpen) {
-        content.style.maxHeight = '0';
-      } else {
-        content.style.maxHeight = content.scrollHeight + 'px';
-      }
+      content.classList.toggle('open', !isOpen);
     });
   }
 
@@ -100,6 +142,7 @@
 
   // ── Bootstrap ─────────────────────────────────────────────────────
   document.addEventListener('DOMContentLoaded', function () {
+    initRegions();
     initAbstracts();
     initMobileNav();
     initFooterYear();

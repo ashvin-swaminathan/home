@@ -1,4 +1,58 @@
-<h1>Research</h1>
+<%
+/**
+ * Research — papers grouped into collapsible regions, one per area.
+ *
+ * Each section in papers.json carries its own `accent` (the hue of its edge,
+ * count chip and open chevron) and `note` (the line under the heading). The
+ * section listed first is the one that starts open; everything else is a bar
+ * until the reader asks for it.
+ */
+var openFirst = papers.sections[0] ? papers.sections[0].id : null;
+
+var STATUS_LABEL = {
+    'in-preparation': 'In preparation',
+    preprint:   'Preprint',
+    submitted:  'Submitted',
+    accepted:   'Accepted',
+    published:  'Published',
+    thesis:     'Thesis',
+    expository: 'Expository'
+};
+
+/* Links in display order; anything unrecognised is appended, lower-key. */
+var LINK_ORDER = ['hexagon', 'arxiv', 'journal', 'pdf', 'github', 'video', 'catalog'];
+var LINK_LABEL = { arxiv: 'arXiv', catalog: 'library record' };
+var LINK_STRONG = { hexagon: 1, arxiv: 1, journal: 1, pdf: 1 };
+
+function linkKeys(links) {
+    var known = LINK_ORDER.filter(function (k) { return links[k]; });
+    var rest = Object.keys(links).filter(function (k) { return LINK_ORDER.indexOf(k) === -1; });
+    return known.concat(rest);
+}
+
+/* The status word carries what the venue used to spell out, so strip the
+   duplicated lead-in and keep only the part that names a journal or a number. */
+function venueTail(paper) {
+    var v = paper.venue || '';
+    var leads = ['Preprint.', 'Submitted.', 'Accepted.'];
+    for (var i = 0; i < leads.length; i++) {
+        if (v.indexOf(leads[i]) === 0) { v = v.slice(leads[i].length).trim(); break; }
+    }
+    if (v === 'Preprint available upon request.') return 'available on request';
+    return v.replace(/\.$/, '');
+}
+
+function yearSpan(section) {
+    var ys = section.papers.map(function (p) { return p.year; })
+        .filter(Boolean).sort();
+    if (!ys.length) return '';
+    return ys[0] === ys[ys.length - 1] ? String(ys[0]) : ys[0] + '&ndash;' + ys[ys.length - 1];
+}
+
+var totalPapers = papers.sections.reduce(function (n, s) { return n + s.papers.length; }, 0);
+var absSeq = 0;
+%>
+<h1 class="page-title">Research</h1>
 
 <section class="research-interests">
     <h2>Research Interests</h2>
@@ -13,45 +67,92 @@
     </p>
 </section>
 
-<% papers.sections.forEach(function(section) { %>
-<section id="<%= section.id %>" class="papers-section">
-    <h2><%= section.title %></h2>
-    <ol class="paper-list">
-        <% section.papers.forEach(function(paper) { %>
-        <li class="paper-item" id="<%= paper.id %>">
-            <div class="paper-header">
-                <div class="paper-title"><%= paper.title %><% if (paper.ai) { %><%- include('_partials/_ai-badge', { ai: paper.ai }) %><% } %></div>
-                <% if (paper.authors && paper.authors.length > 0) { %>
-                    <div class="paper-authors"><%- paper.authorsHtml %></div>
-                <% } %>
-                <% if (paper.venue) { %>
-                    <div class="paper-venue"><%- paper.venue %></div>
-                <% } %>
-                <% if (paper.links && Object.keys(paper.links).length > 0) { %>
-                    <div class="paper-links">
-                        <% if (paper.links.arxiv) { %><a href="<%= paper.links.arxiv %>" class="resource-tag" target="_blank" rel="noopener">arXiv</a><% } %>
-                        <% if (paper.links.hexagon) { %><a href="<%= paper.links.hexagon %>" class="resource-tag" target="_blank" rel="noopener">hexagon</a><% } %>
-                        <% if (paper.links.journal) { %><a href="<%= paper.links.journal %>" class="resource-tag" target="_blank" rel="noopener">journal</a><% } %>
-                        <% if (paper.links.pdf) { %><a href="<%= paper.links.pdf %>" class="resource-tag" target="_blank" rel="noopener">pdf</a><% } %>
-                        <% if (paper.links.github) { %><a href="<%= paper.links.github %>" class="resource-tag" target="_blank" rel="noopener">github</a><% } %>
-                        <% if (paper.links.video) { %><a href="<%= paper.links.video %>" class="resource-tag" target="_blank" rel="noopener">video</a><% } %>
-                        <% if (paper.links.catalog) { %><a href="<%= paper.links.catalog %>" class="resource-tag" target="_blank" rel="noopener">library record</a><% } %>
+<div class="masthead-rule"></div>
+
+<div class="with-rail">
+
+    <nav class="rail" aria-label="Research areas">
+        <div class="rail-heading">Areas</div>
+        <ol>
+            <% papers.sections.forEach(function (section) { %>
+                <li><a href="#<%= section.id %>" data-jump="<%= section.id %>"
+                       class="<%= section.id === openFirst ? 'is-open' : '' %>"
+                       style="--sec-accent: <%= section.accent %>">
+                    <span><%= section.title %></span>
+                    <span class="rail-n"><%= section.papers.length %></span>
+                </a></li>
+            <% }); %>
+        </ol>
+    </nav>
+
+    <div>
+        <div class="toolbar">
+            <span class="toolbar-count"><%= totalPapers %> papers &middot; <%= papers.sections.length %> areas</span>
+            <button class="toolbar-btn" id="expand-all" type="button">Expand all</button>
+        </div>
+
+        <% papers.sections.forEach(function (section) { %>
+        <% var isOpen = section.id === openFirst; %>
+        <section class="region<%= isOpen ? ' open' : '' %>" id="<%= section.id %>"
+                 style="--sec-accent: <%= section.accent %>">
+
+            <button class="region-toggle" type="button"
+                    aria-expanded="<%= isOpen %>" aria-controls="body-<%= section.id %>">
+                <span class="region-top">
+                    <span class="region-title"><%= section.title %></span>
+                    <span class="region-span"><%- yearSpan(section) %></span>
+                    <span class="region-count"><%= section.papers.length %></span>
+                    <svg class="region-chev" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </span>
+                <% if (section.note) { %><span class="region-note"><%- section.note %></span><% } %>
+            </button>
+
+            <div class="region-body" id="body-<%= section.id %>">
+            <div class="region-clip"><div class="region-inner">
+                <% section.papers.forEach(function (paper) { %>
+                <% var absId = 'abstract-' + (++absSeq); %>
+                <div class="entry" id="<%= paper.id %>">
+                    <div class="entry-year"><%- paper.year || '&mdash;' %></div>
+                    <div>
+                        <div class="entry-line1">
+                            <span class="entry-title"><%= paper.title %><% if (paper.ai) { %><%- include('_partials/_ai-badge', { ai: paper.ai }) %><% } %></span>
+                            <span class="entry-tools">
+                                <% linkKeys(paper.links || {}).forEach(function (k) { %>
+                                    <a href="<%= paper.links[k] %>" target="_blank" rel="noopener"
+                                       class="chip<%= LINK_STRONG[k] ? '' : ' chip-ghost' %>"><%= LINK_LABEL[k] || k %></a>
+                                <% }); %>
+                                <% if (paper.abstract) { %>
+                                    <button class="abs-toggle" type="button" aria-expanded="false"
+                                            aria-controls="<%= absId %>" data-target="<%= absId %>">Abstract
+                                        <svg width="9" height="9" viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor" stroke-width="3" aria-hidden="true">
+                                            <polyline points="6 9 12 15 18 9"/>
+                                        </svg>
+                                    </button>
+                                <% } %>
+                            </span>
+                        </div>
+                        <div class="entry-line2">
+                            <% var bits = []; %>
+                            <% if (paper.authorsHtml) { bits.push(paper.authorsHtml); } %>
+                            <% bits.push('<span class="status status-' + paper.status + '">' + (STATUS_LABEL[paper.status] || paper.status) + '</span>'); %>
+                            <% var tail = venueTail(paper); if (tail) { bits.push('<span class="entry-venue">' + tail + '</span>'); } %>
+                            <%- bits.join('<span class="entry-sep">&middot;</span>') %>
+                        </div>
+                        <% if (paper.abstract) { %>
+                            <div class="abs" id="<%= absId %>"><div>
+                                <div class="abs-text"><%- paper.abstract %></div>
+                            </div></div>
+                        <% } %>
                     </div>
-                <% } %>
-                <% if (paper.abstract) { %>
-                    <button class="abstract-toggle" aria-expanded="false" data-target="abstract-<%= paper.id %>">
-                        <span>Abstract</span>
-                        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-                    </button>
-                <% } %>
-            </div>
-            <% if (paper.abstract) { %>
-                <div class="abstract-content" id="abstract-<%= paper.id %>">
-                    <p><%- paper.abstract %></p>
                 </div>
-            <% } %>
-        </li>
+                <% }); %>
+            </div></div>
+            </div>
+        </section>
         <% }); %>
-    </ol>
-</section>
-<% }); %>
+    </div>
+</div>

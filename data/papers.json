@@ -1,80 +1,10 @@
 {
   "sections": [
     {
-      "id": "in-preparation",
-      "title": "Articles in Preparation",
-      "papers": [
-        {
-          "id": "prep-2",
-          "title": "Second-order terms for orbits of coregular representations, and applications",
-          "authors": [
-            "Jef Laga",
-            "Artane Siad",
-            "Ashvin Swaminathan"
-          ],
-          "year": null,
-          "status": "in-preparation",
-          "venue": null,
-          "pages": null,
-          "abstract": null,
-          "links": {},
-          "notes": null
-        },
-        {
-          "id": "prep-3",
-          "title": "Computing the second-order term in the counting function for $2$-Selmer groups of elliptic curves",
-          "authors": [
-            "Jef Laga",
-            "Artane Siad",
-            "Ashvin Swaminathan"
-          ],
-          "year": null,
-          "status": "in-preparation",
-          "venue": null,
-          "pages": null,
-          "abstract": null,
-          "links": {},
-          "notes": null
-        },
-        {
-          "id": "prep-4",
-          "title": "Heuristics for class groups of orders in quadratic fields",
-          "authors": [
-            "Manjul Bhargava",
-            "Arul Shankar",
-            "Artane Siad",
-            "Ashvin Swaminathan",
-            "Ila Varma"
-          ],
-          "year": null,
-          "status": "in-preparation",
-          "venue": null,
-          "pages": null,
-          "abstract": null,
-          "links": {},
-          "notes": null
-        },
-        {
-          "id": "prep-5",
-          "title": "$2$-Selmer groups of even-degree hyperelliptic curves, and $2$-class groups of even-degree number fields",
-          "authors": [
-            "Manjul Bhargava",
-            "Arul Shankar",
-            "Ashvin Swaminathan"
-          ],
-          "year": null,
-          "status": "in-preparation",
-          "venue": null,
-          "pages": null,
-          "abstract": null,
-          "links": {},
-          "notes": null
-        }
-      ]
-    },
-    {
       "id": "arithmetic-statistics",
       "title": "Arithmetic Statistics and Invariant Theory",
+      "accent": "#034694",
+      "note": "Counting class groups, Selmer groups and number fields in families, and the invariant theory that parametrizes them.",
       "papers": [
         {
           "id": "as-6selmer",
@@ -464,6 +394,8 @@
     {
       "id": "analytic-number-theory",
       "title": "Analytic Number Theory",
+      "accent": "#1d6b5f",
+      "note": "Primes, $L$-functions, and the distribution of arithmetic sequences.",
       "papers": [
         {
           "id": "ant-5",
@@ -566,6 +498,8 @@
     {
       "id": "algebraic-geometry",
       "title": "Algebraic Geometry",
+      "accent": "#7a3b6b",
+      "note": "Singularities of curves, inflection points in families, and enumerative counts in $\\mathbb{A}^1$-homotopy theory.",
       "papers": [
         {
           "id": "ag-1",
@@ -630,6 +564,8 @@
     {
       "id": "other-number-theory",
       "title": "Other Number Theory",
+      "accent": "#a08036",
+      "note": "Partitions and modular forms, Galois representations, and arithmetic combinatorics.",
       "papers": [
         {
           "id": "pmf-1",
@@ -734,6 +670,8 @@
     {
       "id": "analysis-probability",
       "title": "Analysis and Probability",
+      "accent": "#9c5a2d",
+      "note": "Zeros of random polynomials, and analysis beyond the real numbers.",
       "papers": [
         {
           "id": "ap-1",
@@ -775,6 +713,8 @@
     {
       "id": "theses-expository",
       "title": "Theses and Expository Articles",
+      "accent": "#5a6472",
+      "note": "Doctoral and undergraduate theses, and expository notes.",
       "papers": [
         {
           "id": "te-1",
@@ -870,6 +810,80 @@
           "links": {
             "pdf": "files/arrow-theorem.pdf"
           },
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": "in-preparation",
+      "title": "Articles in Preparation",
+      "accent": "#8a8f98",
+      "note": "Active work. Drafts of most of these are available on request.",
+      "papers": [
+        {
+          "id": "prep-2",
+          "title": "Second-order terms for orbits of coregular representations, and applications",
+          "authors": [
+            "Jef Laga",
+            "Artane Siad",
+            "Ashvin Swaminathan"
+          ],
+          "year": null,
+          "status": "in-preparation",
+          "venue": null,
+          "pages": null,
+          "abstract": null,
+          "links": {},
+          "notes": null
+        },
+        {
+          "id": "prep-3",
+          "title": "Computing the second-order term in the counting function for $2$-Selmer groups of elliptic curves",
+          "authors": [
+            "Jef Laga",
+            "Artane Siad",
+            "Ashvin Swaminathan"
+          ],
+          "year": null,
+          "status": "in-preparation",
+          "venue": null,
+          "pages": null,
+          "abstract": null,
+          "links": {},
+          "notes": null
+        },
+        {
+          "id": "prep-4",
+          "title": "Heuristics for class groups of orders in quadratic fields",
+          "authors": [
+            "Manjul Bhargava",
+            "Arul Shankar",
+            "Artane Siad",
+            "Ashvin Swaminathan",
+            "Ila Varma"
+          ],
+          "year": null,
+          "status": "in-preparation",
+          "venue": null,
+          "pages": null,
+          "abstract": null,
+          "links": {},
+          "notes": null
+        },
+        {
+          "id": "prep-5",
+          "title": "$2$-Selmer groups of even-degree hyperelliptic curves, and $2$-class groups of even-degree number fields",
+          "authors": [
+            "Manjul Bhargava",
+            "Arul Shankar",
+            "Ashvin Swaminathan"
+          ],
+          "year": null,
+          "status": "in-preparation",
+          "venue": null,
+          "pages": null,
+          "abstract": null,
+          "links": {},
           "notes": null
         }
       ]
