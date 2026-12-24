@@ -7,6 +7,109 @@
       "note": "Counting class groups, Selmer groups and number fields in families, and the invariant theory that parametrizes them.",
       "papers": [
         {
+          "id": "as-cubic-2torsion",
+          "title": "The second moment of 2-torsion in class groups of cubic fields",
+          "authors": [
+            "Manjul Bhargava",
+            "Arul Shankar",
+            "Ashvin Swaminathan"
+          ],
+          "year": 2026,
+          "status": "preprint",
+          "venue": "Hexagon 2612.07055 (2026). 85 pages.",
+          "pages": null,
+          "abstract": "We determine the second moment of the number of 2-torsion elements of class groups of cubic fields ordered by absolute discriminant. We show that it is $15/8$ for totally real fields and $3$ for complex fields, thus confirming the first new cases of Malle's refinement of the Cohen&ndash;Martinet heuristics. In the totally real case, we also show that the second moment of the number of 2-torsion elements in the narrow class group of cubic fields is $21/4$, proving a conjecture of Dummit and Voight. As a consequence, we show that a positive proportion of cubic fields of each real signature have class group of 2-rank exactly one. We obtain power-saving error terms, including when the cubic algebras are prescribed at finitely many primes and the discriminant is restricted to an arithmetic progression.<br><br>We parametrize pairs of quadratic characters of a cubic field by three alternating forms and one symmetric form in four variables. To count the resulting integral orbits we use a joint equidistribution theorem for two families of orthogonal lattices and the rational-point case of Vojta's height inequality with empty boundary. This paper builds on the authors' earlier work on the second moment of the 2-torsion in monogenized cubic fields.",
+          "links": {
+            "hexagon": "https://hexagonmath.org/2612.07055v1",
+            "pdf": "https://hexagonmath.org/pdf/2612.07055v1"
+          },
+          "notes": null
+        },
+        {
+          "id": "as-lenstra-sieve",
+          "title": "Lenstra's sieve for finite flat algebras and divisors",
+          "authors": [
+            "Ashvin Swaminathan"
+          ],
+          "year": 2026,
+          "status": "preprint",
+          "venue": "Hexagon 2612.06642 (2026). 69 pages.",
+          "pages": null,
+          "abstract": "We prove that the reduction of a finite flat algebra over a discrete valuation ring modulo the square of the maximal ideal determines exactly which closed points are regular. At a point whose reduction has a single tangent direction, regularity is the nonvanishing of one residue, the second digit of a power of a local parameter, and this residue is affine in the second digits of the multiplication table. Consequently, for a uniformly random lift of a given reduction, the points with one tangent direction fail independently, each with probability the reciprocal of the size of its residue field, and for a uniform affine family this product formula holds if and only if the residues range over their full spaces. We also characterize the polynomial families on a single residue ball whose lifts have the same distribution of isomorphism classes as unrestricted lifts of a curvilinear algebra, and we recover Lenstra's density $1-p^{-2}$ for monic polynomials and the local densities of maximal orders defined by binary forms. The proof is the product of a human&ndash;AI collaboration with AxiomProver, an internal harness for mathematical research and discovery under development by Axiom Math.",
+          "links": {
+            "hexagon": "https://hexagonmath.org/2612.06642v2",
+            "pdf": "https://hexagonmath.org/pdf/2612.06642v2"
+          },
+          "notes": null,
+          "ai": {
+            "label": "AI-assisted",
+            "note": "Developed through a human&ndash;AI collaboration with AxiomProver, Axiom Math's internal harness for mathematical research and discovery."
+          }
+        },
+        {
+          "id": "as-pointless",
+          "title": "Most monic hyperelliptic curves are absolutely pointless",
+          "authors": [
+            "Ashvin Swaminathan"
+          ],
+          "year": 2026,
+          "status": "preprint",
+          "venue": "Hexagon 2612.06332 (2026). 66 pages.",
+          "pages": null,
+          "abstract": "We prove that, as $g\\to\\infty$, a proportion tending to $1$ of hyperelliptic curves $y^2=f(x)$ of genus $g$ over $\\mathbb Q$ with $f$ monic, ordered by height, have no algebraic points of degree at most $g-O(\\log g)$ other than the points at infinity and those lying over points of $\\mathbb P^1$ of half their degree. The proof is the product of a human&ndash;AI collaboration with AxiomProver, an internal harness for mathematical research and discovery under development by Axiom Math.",
+          "links": {
+            "hexagon": "https://hexagonmath.org/2612.06332v1",
+            "pdf": "https://hexagonmath.org/pdf/2612.06332v1"
+          },
+          "notes": null,
+          "ai": {
+            "label": "AI-assisted",
+            "note": "Developed through a human&ndash;AI collaboration with AxiomProver, Axiom Math's internal harness for mathematical research and discovery."
+          }
+        },
+        {
+          "id": "as-conics",
+          "title": "Rationally soluble conics, power values and integral points on stacky curves",
+          "authors": [
+            "Ashvin Swaminathan"
+          ],
+          "year": 2026,
+          "status": "preprint",
+          "venue": "Hexagon 2612.05607 (2026). 50 pages.",
+          "pages": null,
+          "abstract": "We prove that the number of integral forms $ax^2+bxy+cy^2$ with $|a|,|b|,|c|\\le B$ for which the conic $z^2=ax^2+bxy+cy^2$ has a rational point is asymptotic to an explicit constant times $B^3/\\sqrt{\\log B}$. For $n$ a product of powers of $3$ and $5$, and for even $n$ a product of powers of $2$ and $3$, we determine the order of magnitude of the number of such forms that take a primitive $n$th power value, and of the number that take a primitive $n^j$th power value for every $j\\ge1$. The second count is governed by the classes of order prime to $n$, and as a consequence the mean size of the prime-to-$6$ part of the class group of imaginary quadratic fields of absolute discriminant at most $X$ has order $\\sqrt{X/\\log X}$. We also count failures of the integral Hasse principle for the associated stacky curves. The proof is the product of a human&ndash;AI collaboration with AxiomProver, an internal harness for mathematical research and discovery under development by Axiom Math.",
+          "links": {
+            "hexagon": "https://hexagonmath.org/2612.05607v2",
+            "pdf": "https://hexagonmath.org/pdf/2612.05607v2"
+          },
+          "notes": null,
+          "ai": {
+            "label": "AI-assisted",
+            "note": "Developed through a human&ndash;AI collaboration with AxiomProver, Axiom Math's internal harness for mathematical research and discovery."
+          }
+        },
+        {
+          "id": "as-binary-forms",
+          "title": "Counting Integral Binary Forms by Invariants and by Discriminant",
+          "authors": [
+            "Ashvin Swaminathan"
+          ],
+          "year": 2026,
+          "status": "preprint",
+          "venue": "Hexagon 2612.05546 (2026). 75 pages.",
+          "pages": null,
+          "abstract": "We prove that, for every $n\\ge4$, there are asymptotically $s/(n-2)$ times as many reducible as irreducible $\\operatorname{GL}_2(\\mathbb{Z})$-orbits of integral binary $n$-ic forms with nonzero discriminant and $s$ real roots, whether ordered by a height built from their invariants or by absolute discriminant. The number of irreducible orbits is asymptotic to a constant times $T^{n+1}$ for invariant height at most $T$, and to a constant times $X^{1/2+1/(n-1)}$ for absolute discriminant at most $X$. Local conditions multiply the ratio by the product over primes $p$ of the conditional expected number of $p$-adic roots. We deduce counts of maximal orders, of number fields whose rings of integers are presented by binary forms, and of monic polynomials up to translation. As applications we count monogenic number fields and binary forms representing a fixed integer, and show that both have density zero, among the binary fields with no local obstruction to monogenicity and among the forms representing the integer everywhere locally, respectively. The proof is the product of a human&ndash;AI collaboration with AxiomProver, an internal harness for mathematical research and discovery under development by Axiom Math.",
+          "links": {
+            "hexagon": "https://hexagonmath.org/2612.05546v1",
+            "pdf": "https://hexagonmath.org/pdf/2612.05546v1"
+          },
+          "notes": null,
+          "ai": {
+            "label": "AI-assisted",
+            "note": "Developed through a human&ndash;AI collaboration with AxiomProver, Axiom Math's internal harness for mathematical research and discovery."
+          }
+        },
+        {
           "id": "as-6selmer",
           "title": "On the average size of the $6$-Selmer group of elliptic curves over number fields",
           "authors": [

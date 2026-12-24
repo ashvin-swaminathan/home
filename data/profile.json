@@ -26,6 +26,36 @@
   },
   "highlights": [
     {
+      "date": "2026-12-24",
+      "text": "New preprint: “The second moment of 2-torsion in class groups of cubic fields”.",
+      "detail": "With Manjul Bhargava and Arul Shankar; the second moment is $15/8$ for totally real fields and $3$ for complex fields",
+      "link": "https://hexagonmath.org/2612.07055v1"
+    },
+    {
+      "date": "2026-12-23",
+      "text": "New preprint: “Lenstra's sieve for finite flat algebras and divisors”.",
+      "detail": "The reduction modulo the square of the maximal ideal determines which points of a finite flat algebra are regular",
+      "link": "https://hexagonmath.org/2612.06642v2"
+    },
+    {
+      "date": "2026-12-23",
+      "text": "New preprint: “Most monic hyperelliptic curves are absolutely pointless”.",
+      "detail": "As the genus grows, almost all monic hyperelliptic curves have no points of low degree beyond the evident ones",
+      "link": "https://hexagonmath.org/2612.06332v1"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "New preprint: “Rationally soluble conics, power values and integral points on stacky curves”.",
+      "detail": "The forms of height at most $B$ whose conics have a rational point number a constant times $B^3/\\sqrt{\\log B}$",
+      "link": "https://hexagonmath.org/2612.05607v2"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "New preprint: “Counting Integral Binary Forms by Invariants and by Discriminant”.",
+      "detail": "Reducible and irreducible orbits occur in the ratio $s/(n-2)$, ordered by invariants or by discriminant",
+      "link": "https://hexagonmath.org/2612.05546v1"
+    },
+    {
       "date": "2026-12-19",
       "text": "New preprint: “On the average size of the $6$-Selmer group of elliptic curves over number fields”.",
       "detail": "The average is $12$ over every number field",
