@@ -23,7 +23,11 @@
             "hexagon": "https://hexagonmath.org/2612.07055v1",
             "pdf": "https://hexagonmath.org/pdf/2612.07055v1"
           },
-          "notes": null
+          "notes": null,
+          "ai": {
+            "label": "AI-assisted",
+            "note": "Developed through a human&ndash;AI collaboration with AxiomProver, Axiom Math's internal harness for mathematical research and discovery."
+          }
         },
         {
           "id": "as-lenstra-sieve",
