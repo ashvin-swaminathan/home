@@ -242,5 +242,9 @@
     "AI-assisted theorem proving"
   ],
   "researchIntro": "I work on building agents and designing harnesses for efficient and scalable formalization of mathematics in Lean. See <a href=\"projects.html\">projects</a>.",
-  "researchOutro": "My mathematical research lies in <em>number&nbsp;theory</em> and <em>algebraic&nbsp;geometry</em>, with a focus on <em>arithmetic&nbsp;statistics</em>, <em>invariant&nbsp;theory</em>, the <em>Cohen-Lenstra&nbsp;heuristics</em>, <em>rational&nbsp;points on&nbsp;varieties</em>, <em>Diophantine&nbsp;equations</em>, and <em>enumerative&nbsp;geometry</em>."
+  "researchOutro": "My mathematical research lies in <em>number&nbsp;theory</em> and <em>algebraic&nbsp;geometry</em>, with a focus on <em>arithmetic&nbsp;statistics</em>, <em>invariant&nbsp;theory</em>, the <em>Cohen-Lenstra&nbsp;heuristics</em>, <em>rational&nbsp;points on&nbsp;varieties</em>, <em>Diophantine&nbsp;equations</em>, and <em>enumerative&nbsp;geometry</em>.",
+  "analytics": {
+    "posthogKey": "phc_CuJ2EGjWqeqBDKsRK9LHAu5njz2UwguKrYzLTPPmp3Fi",
+    "posthogHost": "https://us.i.posthog.com"
+  }
 }

@@ -1,0 +1,33 @@
+<% var ph = (profile.analytics || {}); if (ph.posthogKey) { %>
+    <script>
+      (function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.crossOrigin = 'anonymous';
+        s.src = '<%= ph.posthogHost.replace(".i.posthog.com", "-assets.i.posthog.com") %>/static/array.js';
+        s.onload = function () {
+          posthog.init('<%= ph.posthogKey %>', {
+            api_host: '<%= ph.posthogHost %>',
+            person_profiles: 'always',
+            autocapture: true,
+            capture_pageview: true,
+            capture_pageleave: true,
+            enable_heatmaps: true,
+            disable_session_recording: false
+          });
+          // Name the paper, PDF and other outbound links explicitly, so the
+          // dashboard can count downloads by title without parsing autocapture.
+          document.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('a[href]');
+            if (!a || a.host === location.host) return;
+            posthog.capture('outbound_click', {
+              href: a.href,
+              link_text: (a.textContent || '').trim(),
+              page: location.pathname
+            });
+          }, true);
+        };
+        document.head.appendChild(s);
+      })();
+    </script>
+<% } %>
