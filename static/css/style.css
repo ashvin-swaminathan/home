@@ -1387,3 +1387,6 @@ details.fold > summary .n { color: var(--color-muted); }
 .proj-details-h { font-size: 0.6rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-secondary); margin-top: 0.8rem !important; }
 .proj-details ul { margin: 0 0 0.6rem 1.1rem; padding: 0; }
 .proj-details li { margin-bottom: 0.3rem; }
+.proj-subgroup { font-size: 0.62rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-accent); margin: 1.1rem 0 0.2rem; }
+.proj-subgroup:first-child { margin-top: 0.4rem; }
+.proj-subgroup .n { color: var(--color-secondary); margin-left: 0.3rem; }

@@ -30,7 +30,7 @@ function linkKeys(project) {
             <svg class="region-chev" width="13" height="13" viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </span>
-        <span class="region-note">Papers written by AxiomProver and posted by Axiom Math.</span>
+        <span class="region-note">Papers written by AxiomProver.</span>
     </button>
     <div class="region-body" id="body-research">
     <div class="region-clip"><div class="region-inner">
@@ -53,7 +53,16 @@ function linkKeys(project) {
     </button>
     <div class="region-body" id="body-formalization">
     <div class="region-clip"><div class="region-inner">
-<% projects.projects.forEach(function (project) { %>
+<%
+var LEAD = 'Project lead; mathematical and engineering contributor';
+var groups = [
+    { title: 'Project lead', items: projects.projects.filter(function (p) { return p.role === LEAD; }) },
+    { title: 'Mathematical and engineering contributor', items: projects.projects.filter(function (p) { return p.role !== LEAD; }) }
+];
+%>
+<% groups.forEach(function (group) { if (!group.items.length) return; %>
+<p class="proj-subgroup"><%= group.title %> <span class="n"><%= group.items.length %></span></p>
+<% group.items.forEach(function (project) { %>
 <% var detId = 'details-' + project.id; %>
 <div class="entry" id="<%= project.id %>">
     <div class="entry-year"><%= project.year %></div>
@@ -75,7 +84,7 @@ function linkKeys(project) {
             </span>
         </div>
         <div class="entry-line2">
-            <%= project.role %><span class="entry-sep">&middot;</span><%= project.affiliation %><% if (project.loc) { %><span class="entry-sep">&middot;</span><span class="entry-venue"><%= project.loc %> lines of Lean</span><% } %>
+            <% if (project.loc) { %><span class="entry-venue"><%= project.loc %> lines of Lean</span><% } %>
         </div>
         <div class="abs" id="<%= detId %>"><div>
             <div class="abs-text proj-details">
@@ -102,6 +111,7 @@ function linkKeys(project) {
         </div></div>
     </div>
 </div>
+<% }); %>
 <% }); %>
     </div></div>
     </div>
