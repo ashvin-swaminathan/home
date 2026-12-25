@@ -1,6 +1,8 @@
 <%
 /**
- * Projects — an index of motifs, then one region per project.
+ * Projects — AxiomProver research projects (publication entries) and
+ * formalization projects (an index of motifs, then one card per project),
+ * each in a collapsible region.
  *
  * Each project's motif lives at static/img/motifs/<id>.svg: line art drawn
  * from the mathematics the project is about, so the tile says something.
@@ -25,32 +27,37 @@ function textLinkKeys(project) {
 
 <div class="masthead-rule"></div>
 
-<section class="proj-group" id="research">
-<h2 class="proj-group-title">Research projects</h2>
-<% projects.research.forEach(function (paper) { %>
-<article class="proj proj--paper" id="<%= paper.id %>">
-    <div class="proj-head">
-        <div class="proj-headtext">
-            <p class="proj-role">
-                <%= paper.role %> &middot; <a href="<%= paper.affiliationUrl %>" target="_blank" rel="noopener"><%= paper.affiliation %></a> &middot; <%= paper.year %>
-            </p>
-            <h3 class="proj-name"><%= paper.title %><%- include('_partials/_ai-badge', { ai: paper.ai }) %></h3>
-            <p class="proj-tag"><%- paper.tagline %></p>
-            <p class="proj-meta">Hexagon <%= paper.hexagonId %> &middot; <%= paper.pages %> pages</p>
-            <div class="proj-actions">
-                <% Object.keys(paper.links).forEach(function (k) { %>
-                    <a href="<%= paper.links[k] %>" class="chip chip-ghost" target="_blank" rel="noopener"><%= k %></a>
-                <% }); %>
-            </div>
-        </div>
+<section class="region proj-region open" id="research" style="--sec-accent: #7a3b6b">
+    <button class="region-toggle" type="button" aria-expanded="true" aria-controls="body-research">
+        <span class="region-top">
+            <span class="region-title">Research projects</span>
+            <span class="region-count"><%= projects.research.length %></span>
+            <svg class="region-chev" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </span>
+        <span class="region-note">Papers written by AxiomProver and posted by Axiom Math.</span>
+    </button>
+    <div class="region-body" id="body-research">
+    <div class="region-clip"><div class="region-inner">
+        <% projects.research.forEach(function (paper, i) { %>
+        <%- include('_partials/_paper-entry', { paper: paper, absId: 'abstract-' + (i + 1) }) %>
+        <% }); %>
+    </div></div>
     </div>
-</article>
-<% }); %>
 </section>
 
-<section class="proj-group" id="formalization">
-<h2 class="proj-group-title">Formalization projects</h2>
-
+<section class="region proj-region open" id="formalization" style="--sec-accent: #034694">
+    <button class="region-toggle" type="button" aria-expanded="true" aria-controls="body-formalization">
+        <span class="region-top">
+            <span class="region-title">Formalization projects</span>
+            <span class="region-count"><%= projects.projects.length %></span>
+            <svg class="region-chev" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </span>
+        <span class="region-note">Lean libraries built by AxiomProver.</span>
+    </button>
+    <div class="region-body" id="body-formalization">
+    <div class="region-clip"><div class="region-inner">
 <nav class="proj-index" aria-label="Projects">
     <% projects.projects.forEach(function (project) { %>
     <a class="proj-tile" href="#<%= project.id %>">
@@ -165,4 +172,6 @@ function textLinkKeys(project) {
 
 </article>
 <% }); %>
+    </div></div>
+    </div>
 </section>

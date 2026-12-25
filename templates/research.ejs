@@ -9,39 +9,6 @@
  */
 var openFirst = papers.sections[0] ? papers.sections[0].id : null;
 
-var STATUS_LABEL = {
-    'in-preparation': 'In preparation',
-    preprint:   'Preprint',
-    submitted:  'Submitted',
-    accepted:   'Accepted',
-    published:  'Published',
-    thesis:     'Thesis',
-    expository: 'Expository'
-};
-
-/* Links in display order; anything unrecognised is appended, lower-key. */
-var LINK_ORDER = ['hexagon', 'arxiv', 'journal', 'pdf', 'github', 'video', 'catalog'];
-var LINK_LABEL = { arxiv: 'arXiv', catalog: 'library record' };
-var LINK_STRONG = { hexagon: 1, arxiv: 1, journal: 1, pdf: 1 };
-
-function linkKeys(links) {
-    var known = LINK_ORDER.filter(function (k) { return links[k]; });
-    var rest = Object.keys(links).filter(function (k) { return LINK_ORDER.indexOf(k) === -1; });
-    return known.concat(rest);
-}
-
-/* The status word carries what the venue used to spell out, so strip the
-   duplicated lead-in and keep only the part that names a journal or a number. */
-function venueTail(paper) {
-    var v = paper.venue || '';
-    var leads = ['Preprint.', 'Submitted.', 'Accepted.'];
-    for (var i = 0; i < leads.length; i++) {
-        if (v.indexOf(leads[i]) === 0) { v = v.slice(leads[i].length).trim(); break; }
-    }
-    if (v === 'Preprint available upon request.') return 'available on request';
-    return v.replace(/\.$/, '');
-}
-
 function yearSpan(section) {
     var ys = section.papers.map(function (p) { return p.year; })
         .filter(Boolean).sort();
@@ -114,41 +81,7 @@ var absSeq = 0;
             <div class="region-clip"><div class="region-inner">
                 <% section.papers.forEach(function (paper) { %>
                 <% var absId = 'abstract-' + (++absSeq); %>
-                <div class="entry" id="<%= paper.id %>">
-                    <div class="entry-year"><%- paper.year || '&mdash;' %></div>
-                    <div>
-                        <div class="entry-line1">
-                            <span class="entry-title"><%= paper.title %><% if (paper.ai) { %><%- include('_partials/_ai-badge', { ai: paper.ai }) %><% } %></span>
-                            <span class="entry-tools">
-                                <% linkKeys(paper.links || {}).forEach(function (k) { %>
-                                    <a href="<%= paper.links[k] %>" target="_blank" rel="noopener"
-                                       class="chip<%= LINK_STRONG[k] ? '' : ' chip-ghost' %>"><%= LINK_LABEL[k] || k %></a>
-                                <% }); %>
-                                <% if (paper.abstract) { %>
-                                    <button class="abs-toggle" type="button" aria-expanded="false"
-                                            aria-controls="<%= absId %>" data-target="<%= absId %>">Abstract
-                                        <svg width="9" height="9" viewBox="0 0 24 24" fill="none"
-                                             stroke="currentColor" stroke-width="3" aria-hidden="true">
-                                            <polyline points="6 9 12 15 18 9"/>
-                                        </svg>
-                                    </button>
-                                <% } %>
-                            </span>
-                        </div>
-                        <div class="entry-line2">
-                            <% var bits = []; %>
-                            <% if (paper.authorsHtml) { bits.push(paper.authorsHtml); } %>
-                            <% bits.push('<span class="status status-' + paper.status + '">' + (STATUS_LABEL[paper.status] || paper.status) + '</span>'); %>
-                            <% var tail = venueTail(paper); if (tail) { bits.push('<span class="entry-venue">' + tail + '</span>'); } %>
-                            <%- bits.join('<span class="entry-sep">&middot;</span>') %>
-                        </div>
-                        <% if (paper.abstract) { %>
-                            <div class="abs" id="<%= absId %>"><div>
-                                <div class="abs-text"><%- paper.abstract %></div>
-                            </div></div>
-                        <% } %>
-                    </div>
-                </div>
+                <%- include('_partials/_paper-entry', { paper: paper, absId: absId }) %>
                 <% }); %>
             </div></div>
             </div>
