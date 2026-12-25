@@ -3,6 +3,7 @@
 const path = require('path');
 const fs = require('fs-extra');
 const ejs = require('ejs');
+const crypto = require('crypto');
 
 // Directories
 const ROOT = __dirname;
@@ -214,9 +215,18 @@ function build() {
       filename: LAYOUT_PATH,
     });
 
-    // 3. Write to dist/
+    // 3. Stamp local CSS/JS with a content hash, so a browser holding a cached
+    //    stylesheet from an earlier deploy never pairs it with new markup.
+    const stamped = html.replace(/(href|src)="((?:css|js)\/[^"?]+)"/g, (m, attr, rel) => {
+      const file = path.join(STATIC_DIR, rel);
+      if (!fs.existsSync(file)) return m;
+      const v = crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex').slice(0, 8);
+      return `${attr}="${rel}?v=${v}"`;
+    });
+
+    // 4. Write to dist/
     const outputPath = path.join(DIST_DIR, page.output);
-    fs.writeFileSync(outputPath, html, 'utf-8');
+    fs.writeFileSync(outputPath, stamped, 'utf-8');
     built.push(page.output);
   }
 
