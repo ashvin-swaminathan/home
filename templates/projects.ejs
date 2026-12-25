@@ -1,29 +1,24 @@
 <%
 /**
- * Projects — AxiomProver research projects (publication entries) and
- * formalization projects (an index of motifs, then one card per project),
- * each in a collapsible region.
+ * Projects — AxiomProver research projects and formalization projects, each
+ * in a collapsible region. Both are compact entries in the Research page's
+ * style; a formalization's summary, papers and press open under "Details".
  *
- * Each project's motif lives at static/img/motifs/<id>.svg: line art drawn
- * from the mathematics the project is about, so the tile says something.
  * `loc` is the single figure that is comparable across projects; a project
  * without one simply shows none.
  */
-var LINK_LABELS = { github: 'github', zulip: 'zulip' };
+var LINK_ORDER = ['site', 'github', 'x'];
+var LINK_LABELS = { site: 'site', github: 'github', x: 'X' };
+var LINK_STRONG = { site: 1 };
 
-function motif(project) { return 'img/motifs/' + project.id + '.svg'; }
-
-function textLinkKeys(project) {
+function linkKeys(project) {
     var links = project.links || {};
-    var known = Object.keys(LINK_LABELS).filter(function (k) { return links[k]; });
-    return known.concat(Object.keys(links).filter(function (k) {
-        return k !== 'site' && k !== 'x' && !LINK_LABELS[k];
-    }));
+    var known = LINK_ORDER.filter(function (k) { return links[k]; });
+    return known.concat(Object.keys(links).filter(function (k) { return LINK_ORDER.indexOf(k) === -1; }));
 }
 %>
 <h1 class="page-title">Projects</h1>
 <p class="page-lede"><%- projects.axiomProver.intro %></p>
-<p class="proj-role proj-lede-role"><%= projects.axiomProver.role %>, AxiomProver &middot; since <%= projects.axiomProver.since %></p>
 
 <div class="masthead-rule"></div>
 
@@ -58,119 +53,55 @@ function textLinkKeys(project) {
     </button>
     <div class="region-body" id="body-formalization">
     <div class="region-clip"><div class="region-inner">
-<nav class="proj-index" aria-label="Projects">
-    <% projects.projects.forEach(function (project) { %>
-    <a class="proj-tile" href="#<%= project.id %>">
-        <img class="motif" src="<%= motif(project) %>" alt="" width="320" height="180" loading="lazy">
-        <span class="proj-tile-body">
-            <span class="proj-tile-title"><%= project.shortTitle || project.title %></span>
-            <% if (project.loc) { %>
-                <span class="proj-tile-sub"><%= project.loc %> lines of Lean</span>
-            <% } %>
-        </span>
-    </a>
-    <% }); %>
-</nav>
-
 <% projects.projects.forEach(function (project) { %>
-<article class="proj" id="<%= project.id %>">
-
-    <div class="proj-head">
-        <div class="proj-art">
-            <img class="motif" src="<%= motif(project) %>" alt="" width="320" height="180" loading="lazy">
-        </div>
-        <div class="proj-headtext">
-            <p class="proj-role">
-                <%= project.role %><% if (project.affiliation) { %> &middot; <a href="<%= project.affiliationUrl %>" target="_blank" rel="noopener"><%= project.affiliation %></a><% } %><% if (project.year) { %> &middot; <%= project.year %><% } %>
-            </p>
-            <h2 class="proj-name"><%= project.title %><% if (project.ai) { %><%- include('_partials/_ai-badge', { ai: project.ai }) %><% } %></h2>
-            <% if (project.tagline) { %><p class="proj-tag"><%- project.tagline %></p><% } %>
-            <div class="proj-actions">
-                <% if (project.links.site) { %>
-                    <a href="<%= project.links.site %>" class="btn btn-project" target="_blank" rel="noopener">Project site</a>
-                <% } %>
-                <% textLinkKeys(project).forEach(function (k) { %>
-                    <a href="<%= project.links[k] %>" class="chip chip-ghost" target="_blank" rel="noopener"><%= LINK_LABELS[k] || k %></a>
+<% var detId = 'details-' + project.id; %>
+<div class="entry" id="<%= project.id %>">
+    <div class="entry-year"><%= project.year %></div>
+    <div>
+        <div class="entry-line1">
+            <span class="entry-title"><%= project.title %><% if (project.ai) { %><%- include('_partials/_ai-badge', { ai: project.ai }) %><% } %></span>
+            <span class="entry-tools">
+                <% linkKeys(project).forEach(function (k) { %>
+                    <a href="<%= project.links[k] %>" target="_blank" rel="noopener"
+                       class="chip<%= LINK_STRONG[k] ? '' : ' chip-ghost' %>"><%= LINK_LABELS[k] || k %></a>
                 <% }); %>
-                <% if (project.links.x) { %>
-                    <a href="<%= project.links.x %>" class="social-link" target="_blank" rel="noopener"
-                       aria-label="Announcement thread on X" title="Announcement thread on X">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                    </a>
+                <button class="abs-toggle" type="button" aria-expanded="false"
+                        aria-controls="<%= detId %>" data-target="<%= detId %>">Details
+                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="3" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </button>
+            </span>
+        </div>
+        <div class="entry-line2">
+            <%= project.role %><span class="entry-sep">&middot;</span><%= project.affiliation %><% if (project.loc) { %><span class="entry-sep">&middot;</span><span class="entry-venue"><%= project.loc %> lines of Lean</span><% } %>
+        </div>
+        <div class="abs" id="<%= detId %>"><div>
+            <div class="abs-text proj-details">
+                <% if (project.summary) { %><p><%- project.summary %></p><% } %>
+                <% (project.description || []).forEach(function (para) { %><p><%- para %></p><% }); %>
+                <% if (project.outputs && project.outputs.length) { %>
+                    <p class="proj-details-h"><%= project.outputsHeading || 'Papers from the project' %></p>
+                    <ul>
+                    <% project.outputs.forEach(function (item) { %>
+                        <li><%- item.citation %><% if (item.scope) { %> <%- item.scope %><% } %>
+                            <% Object.keys(item.links || {}).forEach(function (k) { %> <a href="<%= item.links[k] %>" class="chip" target="_blank" rel="noopener"><%= k %></a><% }); %></li>
+                    <% }); %>
+                    </ul>
+                <% } %>
+                <% if (project.press && project.press.length) { %>
+                    <p class="proj-details-h">Press</p>
+                    <ul>
+                    <% project.press.forEach(function (item) { %>
+                        <li><%= item.outlet %>, <a href="<%= item.url %>" target="_blank" rel="noopener"><%= item.title %></a><% if (item.byline) { %> (<%= item.byline %>)<% } %>, <%= item.date %></li>
+                    <% }); %>
+                    </ul>
                 <% } %>
             </div>
-        </div>
+        </div></div>
     </div>
-
-    <% if (project.loc) { %>
-    <div class="stats">
-        <div class="stat">
-            <span class="stat-n"><%= project.loc %></span>
-            <span class="stat-l">lines of Lean</span>
-        </div>
-    </div>
-    <% } %>
-
-    <div class="proj-body">
-        <% if (project.summary) { %><p><%- project.summary %></p><% } %>
-        <% (project.description || []).forEach(function (para) { %><p><%- para %></p><% }); %>
-    </div>
-
-    <% if ((project.outputs && project.outputs.length) || (project.press && project.press.length)) { %>
-    <div class="proj-foot">
-
-        <% if (project.outputs && project.outputs.length) { %>
-        <details class="fold" open>
-            <summary><%= project.outputsHeading || 'Papers from the project' %>
-                <span class="n"><%= project.outputs.length %></span>
-                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                     stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </summary>
-            <ul class="press-list">
-                <% project.outputs.forEach(function (item) { %>
-                <li class="press-row">
-                    <span class="press-outlet">paper</span>
-                    <span>
-                        <%- item.citation %>
-                        <% if (item.scope) { %><br><span class="press-byline"><%- item.scope %></span><% } %>
-                        <% if (item.links) { %><br>
-                            <% Object.keys(item.links).forEach(function (k) { %>
-                                <a href="<%= item.links[k] %>" class="chip" target="_blank" rel="noopener"><%= k %></a>
-                            <% }); %>
-                        <% } %>
-                    </span>
-                    <span class="press-date"></span>
-                </li>
-                <% }); %>
-            </ul>
-        </details>
-        <% } %>
-
-        <% if (project.press && project.press.length) { %>
-        <details class="fold">
-            <summary>Press
-                <span class="n"><%= project.press.length %></span>
-                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                     stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </summary>
-            <ul class="press-list">
-                <% project.press.forEach(function (item) { %>
-                <li class="press-row">
-                    <span class="press-outlet"><%= item.outlet %></span>
-                    <span>
-                        <a href="<%= item.url %>" target="_blank" rel="noopener"><%= item.title %></a><% if (item.byline) { %><span class="press-byline"> &middot; <%= item.byline %></span><% } %>
-                    </span>
-                    <span class="press-date"><%= item.date %></span>
-                </li>
-                <% }); %>
-            </ul>
-        </details>
-        <% } %>
-
-    </div>
-    <% } %>
-
-</article>
+</div>
 <% }); %>
     </div></div>
     </div>

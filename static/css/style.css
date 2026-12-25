@@ -1380,7 +1380,10 @@ details.fold > summary .n { color: var(--color-muted); }
 }
 
 /* Projects page: research and formalization regions */
-.proj-lede-role { margin-top: 0.2rem; }
 .proj-region { margin-top: 1.2rem; }
 .proj-region .proj-index { margin-top: 0.6rem; }
 .entry-role { font-style: italic; }
+.proj-details p { margin: 0 0 0.6rem; }
+.proj-details-h { font-size: 0.6rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-secondary); margin-top: 0.8rem !important; }
+.proj-details ul { margin: 0 0 0.6rem 1.1rem; padding: 0; }
+.proj-details li { margin-bottom: 0.3rem; }
