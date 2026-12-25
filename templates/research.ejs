@@ -79,8 +79,20 @@ var absSeq = 0;
 
             <div class="region-body" id="body-<%= section.id %>">
             <div class="region-clip"><div class="region-inner">
-                <% section.papers.forEach(function (paper) { %>
+                <%
+                /* Newest year first (stable, so the order within a year is kept);
+                   undated entries last. Year headings only when the area spans
+                   more than one year; the span is already in the header. */
+                var rows = section.papers.map(function (p, i) { return { p: p, i: i }; })
+                    .sort(function (a, b) { return ((b.p.year || 0) - (a.p.year || 0)) || (a.i - b.i); })
+                    .map(function (r) { return r.p; });
+                var years = rows.map(function (p) { return p.year; }).filter(Boolean);
+                var multiYear = years.some(function (y) { return y !== years[0]; });
+                var prevYear;
+                %>
+                <% rows.forEach(function (paper) { %>
                 <% var absId = 'abstract-' + (++absSeq); %>
+                <% if (multiYear && paper.year && paper.year !== prevYear) { %><div class="year-head"><%= paper.year %></div><% } prevYear = paper.year; %>
                 <%- include('_partials/_paper-entry', { paper: paper, absId: absId }) %>
                 <% }); %>
             </div></div>

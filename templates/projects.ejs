@@ -11,6 +11,12 @@ var LINK_ORDER = ['site', 'github', 'x'];
 var LINK_LABELS = { site: 'site', github: 'github', x: 'X' };
 var LINK_STRONG = { site: 1 };
 
+function yearSpan(items) {
+    var ys = items.map(function (p) { return p.year; }).filter(Boolean).sort();
+    if (!ys.length) return '';
+    return ys[0] === ys[ys.length - 1] ? String(ys[0]) : ys[0] + '\u2013' + ys[ys.length - 1];
+}
+
 function linkKeys(project) {
     var links = project.links || {};
     var known = LINK_ORDER.filter(function (k) { return links[k]; });
@@ -26,6 +32,7 @@ function linkKeys(project) {
     <button class="region-toggle" type="button" aria-expanded="true" aria-controls="body-research">
         <span class="region-top">
             <span class="region-title">Research projects</span>
+            <span class="region-span"><%= yearSpan(projects.research) %></span>
             <span class="region-count"><%= projects.research.length %></span>
             <svg class="region-chev" width="13" height="13" viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
@@ -45,6 +52,7 @@ function linkKeys(project) {
     <button class="region-toggle" type="button" aria-expanded="true" aria-controls="body-formalization">
         <span class="region-top">
             <span class="region-title">Formalization projects</span>
+            <span class="region-span"><%= yearSpan(projects.projects) %></span>
             <span class="region-count"><%= projects.projects.length %></span>
             <svg class="region-chev" width="13" height="13" viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
@@ -65,7 +73,6 @@ var groups = [
 <% group.items.forEach(function (project) { %>
 <% var detId = 'details-' + project.id; %>
 <div class="entry" id="<%= project.id %>">
-    <div class="entry-year"><%= project.year %></div>
     <div>
         <div class="entry-line1">
             <span class="entry-title"><%= project.title %><% if (project.ai) { %><%- include('_partials/_ai-badge', { ai: project.ai }) %><% } %></span>

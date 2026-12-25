@@ -1,8 +1,13 @@
 <%
 /**
- * One publication entry: year, title with its AI mark, links, the authors /
- * status / venue line, and a collapsible abstract. Used by the Research page
- * and by the research projects on the Projects page. Takes `paper` and `absId`.
+ * One publication entry: title with its AI mark, links, the authors / status /
+ * venue line, and a collapsible abstract. Used by the Research page and by the
+ * research projects on the Projects page. Takes `paper` and `absId`.
+ *
+ * The year is not shown here: the page prints it once, as a heading over the
+ * entries of that year. Where the venue names the source (a Hexagon number or
+ * a journal), the venue itself is the link and the matching chip is dropped,
+ * so nothing is said twice.
  */
 var STATUS_LABEL = {
     'in-preparation': 'In preparation',
@@ -36,13 +41,36 @@ function venueTail(paper) {
     if (v === 'Preprint available upon request.') return 'available on request';
     return v.replace(/\.$/, '');
 }
+
+/* Venue text, with its source linked; `used` collects the chips it replaces. */
+function venueHtml(paper, used) {
+    var v = venueTail(paper);
+    var links = paper.links || {};
+    if (paper.year) v = v.replace(new RegExp('\\s*\\(' + paper.year + '\\)'), '');
+    var a = function (href, text) {
+        return '<a href="' + href + '" target="_blank" rel="noopener">' + text + '</a>';
+    };
+    var m = v.match(/^Hexagon \d{4}\.\d{5}/);
+    if (m && links.hexagon) {
+        used.hexagon = 1;
+        return a(links.hexagon, m[0]) + v.slice(m[0].length).replace(/^\.\s+/, ', ');
+    }
+    if (links.journal && paper.status === 'published' && v) {
+        used.journal = 1;
+        var cut = v.indexOf('. ');
+        return cut === -1 ? a(links.journal, v) : a(links.journal, v.slice(0, cut)) + v.slice(cut);
+    }
+    return v;
+}
+var used = {};
+var venue = venueHtml(paper, used);
+var chips = linkKeys(paper.links || {}).filter(function (k) { return !used[k]; });
 %><div class="entry" id="<%= paper.id %>">
-    <div class="entry-year"><%- paper.year || '&mdash;' %></div>
     <div>
         <div class="entry-line1">
             <span class="entry-title"><%= paper.title %><% if (paper.ai) { %><%- include('_ai-badge', { ai: paper.ai }) %><% } %></span>
             <span class="entry-tools">
-                <% linkKeys(paper.links || {}).forEach(function (k) { %>
+                <% chips.forEach(function (k) { %>
                     <a href="<%= paper.links[k] %>" target="_blank" rel="noopener"
                        class="chip<%= LINK_STRONG[k] ? '' : ' chip-ghost' %>"><%= LINK_LABEL[k] || k %></a>
                 <% }); %>
@@ -62,7 +90,7 @@ function venueTail(paper) {
             <% if (paper.authorsHtml) { bits.push(paper.authorsHtml); } %>
             <% if (paper.role) { bits.push('<span class="entry-role">' + paper.role + '</span>'); } %>
             <% if (paper.status) { bits.push('<span class="status status-' + paper.status + '">' + (STATUS_LABEL[paper.status] || paper.status) + '</span>'); } %>
-            <% var tail = venueTail(paper); if (tail) { bits.push('<span class="entry-venue">' + tail + '</span>'); } %>
+            <% if (venue) { bits.push('<span class="entry-venue">' + venue + '</span>'); } %>
             <%- bits.join('<span class="entry-sep">&middot;</span>') %>
         </div>
         <% if (paper.abstract) { %>
