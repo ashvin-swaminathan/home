@@ -61,7 +61,7 @@ function venueTail(paper) {
             <% var bits = []; %>
             <% if (paper.authorsHtml) { bits.push(paper.authorsHtml); } %>
             <% if (paper.role) { bits.push('<span class="entry-role">' + paper.role + '</span>'); } %>
-            <% bits.push('<span class="status status-' + paper.status + '">' + (STATUS_LABEL[paper.status] || paper.status) + '</span>'); %>
+            <% if (paper.status) { bits.push('<span class="status status-' + paper.status + '">' + (STATUS_LABEL[paper.status] || paper.status) + '</span>'); } %>
             <% var tail = venueTail(paper); if (tail) { bits.push('<span class="entry-venue">' + tail + '</span>'); } %>
             <%- bits.join('<span class="entry-sep">&middot;</span>') %>
         </div>
