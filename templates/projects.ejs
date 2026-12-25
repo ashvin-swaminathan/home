@@ -20,10 +20,36 @@ function textLinkKeys(project) {
 }
 %>
 <h1 class="page-title">Projects</h1>
-<p class="page-lede">Lean formalizations built at <a href="https://axiommath.ai/">Axiom Math</a>
-by AxiomProver agents, with every proof checked by Lean&rsquo;s kernel.</p>
+<p class="page-lede"><%- projects.axiomProver.intro %></p>
+<p class="proj-role proj-lede-role"><%= projects.axiomProver.role %>, AxiomProver &middot; since <%= projects.axiomProver.since %></p>
 
 <div class="masthead-rule"></div>
+
+<section class="proj-group" id="research">
+<h2 class="proj-group-title">Research projects</h2>
+<% projects.research.forEach(function (paper) { %>
+<article class="proj proj--paper" id="<%= paper.id %>">
+    <div class="proj-head">
+        <div class="proj-headtext">
+            <p class="proj-role">
+                <%= paper.role %> &middot; <a href="<%= paper.affiliationUrl %>" target="_blank" rel="noopener"><%= paper.affiliation %></a> &middot; <%= paper.year %>
+            </p>
+            <h3 class="proj-name"><%= paper.title %><%- include('_partials/_ai-badge', { ai: paper.ai }) %></h3>
+            <p class="proj-tag"><%- paper.tagline %></p>
+            <p class="proj-meta">Hexagon <%= paper.hexagonId %> &middot; <%= paper.pages %> pages</p>
+            <div class="proj-actions">
+                <% Object.keys(paper.links).forEach(function (k) { %>
+                    <a href="<%= paper.links[k] %>" class="chip chip-ghost" target="_blank" rel="noopener"><%= k %></a>
+                <% }); %>
+            </div>
+        </div>
+    </div>
+</article>
+<% }); %>
+</section>
+
+<section class="proj-group" id="formalization">
+<h2 class="proj-group-title">Formalization projects</h2>
 
 <nav class="proj-index" aria-label="Projects">
     <% projects.projects.forEach(function (project) { %>
@@ -139,3 +165,4 @@ by AxiomProver agents, with every proof checked by Lean&rsquo;s kernel.</p>
 
 </article>
 <% }); %>
+</section>
