@@ -2,7 +2,7 @@
   "axiomProver": {
     "role": "Developer",
     "since": "April 2026",
-    "intro": "I am a developer of AxiomProver, our harness for mathematical research and formalization at <a href=\"https://axiommath.ai/\">Axiom Math</a>. The research projects are papers written by AxiomProver and posted by Axiom Math, for which I prompted AxiomProver and edited the result. The formalization projects are Lean libraries built by AxiomProver."
+    "intro": "I develop AxiomProver, the harness for mathematical research and formalization at <a href=\"https://axiommath.ai/\">Axiom Math</a>. Below are papers and Lean libraries that AxiomProver has produced."
   },
   "research": [
     {
