@@ -7,6 +7,29 @@
       "note": "Counting class groups, Selmer groups and number fields in families, and the invariant theory that parametrizes them.",
       "papers": [
         {
+          "id": "as-nmono-2torsion",
+          "title": "The second moment of $2$-torsion in class groups of $n$-monogenized cubic fields",
+          "authors": [
+            "Manjul Bhargava",
+            "Arul Shankar",
+            "Ashvin Swaminathan"
+          ],
+          "year": 2026,
+          "status": "preprint",
+          "venue": "Hexagon 2612.08564 (2026). 86 pages.",
+          "pages": null,
+          "abstract": "We prove that, for every positive integer $n$, the average of the square of the size of the $2$-torsion subgroup $\\operatorname{Cl}_2(K)$ of the class group over $n$-monogenized cubic fields $(K,\\alpha)$ is $15/8+9\\rho/8$ for totally real fields and $3+3\\rho$ for complex fields, where $\\rho=\\prod(1+p)^{-1}$ over the primes $p$ dividing $n$ to an odd power, both when the fields are ordered by height and when they are ordered by discriminant. For monogenized cubic fields these averages are $3$ and $6$. The key ideas and foundations of this work are due to the authors, and the project was completed with the assistance of AxiomProver, an internal harness for mathematical research and discovery under development by Axiom Math.",
+          "links": {
+            "hexagon": "https://hexagonmath.org/2612.08564v1",
+            "pdf": "https://hexagonmath.org/pdf/2612.08564v1"
+          },
+          "notes": null,
+          "ai": {
+            "label": "AI-assisted",
+            "note": "Developed through a human&ndash;AI collaboration with AxiomProver, Axiom Math's internal harness for mathematical research and discovery."
+          }
+        },
+        {
           "id": "as-cubic-2torsion",
           "title": "The second moment of 2-torsion in class groups of cubic fields",
           "authors": [
